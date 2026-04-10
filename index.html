@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>WMTI 文明人格测试 | 发现你的文明底色</title>
+    <!-- 柔和风格，无侵入字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f6f4f0;  /* 暖柔沙色基底 */
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            color: #2c2a28;
+            line-height: 1.45;
+            padding: 2rem 1.2rem 3rem;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        /* header 区域 */
+        .test-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .test-header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #5f6b5c, #8f9a87);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .test-header p {
+            font-size: 1rem;
+            color: #7f6e63;
+            background: #ece5db;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 450;
+            backdrop-filter: blur(2px);
+        }
+
+        .sub {
+            font-size: 0.85rem;
+            color: #9b8c7c;
+            margin-top: 0.75rem;
+        }
+
+        /* 卡片通用样式 */
+        .question-card {
+            background: #ffffffdd;
+            backdrop-filter: blur(0px);
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 1.4rem 1.6rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease;
+            border: 1px solid #f0e7de;
+        }
+
+        .question-card:hover {
+            border-color: #e2d4c8;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.03);
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #3d3a36;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .q-num {
+            background: #e7dfd7;
+            border-radius: 30px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #5f4e3e;
+        }
+
+        /* 选项组 */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.5rem 0.8rem;
+            border-radius: 20px;
+            background: #fefcf9;
+            transition: background 0.15s;
+            cursor: pointer;
+            border: 1px solid #f0e7e0;
+        }
+
+        .option:hover {
+            background: #faf5ef;
+            border-color: #dccfc2;
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            width: 1.2rem;
+            height: 1.2rem;
+            border: 2px solid #cbc1b6;
+            border-radius: 50%;
+            margin-top: 0.1rem;
+            position: relative;
+            cursor: pointer;
+            transition: 0.1s;
+            background-color: white;
+        }
+
+        input[type="radio"]:checked {
+            border-color: #8b7a69;
+            background-color: #8b7a69;
+            box-shadow: inset 0 0 0 3px white;
+        }
+
+        .option-label {
+            font-size: 0.93rem;
+            line-height: 1.4;
+            color: #4d453e;
+            font-weight: 450;
+            flex: 1;
+        }
+
+        /* 按钮区域 */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 2rem 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            font-family: inherit;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.75rem 2rem;
+            border-radius: 60px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #e3dbd1;
+            color: #4a3f36;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        button.primary {
+            background: #9fae94;
+            color: white;
+            box-shadow: 0 4px 8px rgba(122, 107, 85, 0.1);
+        }
+
+        button.primary:hover {
+            background: #8b9a7e;
+            transform: translateY(-1px);
+        }
+
+        button.secondary:hover {
+            background: #d2c8bd;
+            transform: translateY(-1px);
+        }
+
+        /* 结果卡片 */
+        .result-card {
+            background: #ffffffec;
+            border-radius: 2rem;
+            padding: 1.8rem 1.8rem 2rem;
+            margin-top: 1rem;
+            border: 1px solid #efe2d6;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .result-emoji {
+            font-size: 4.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.75rem;
+            color: #3b3630;
+        }
+
+        .result-desc {
+            font-size: 1rem;
+            line-height: 1.55;
+            color: #5e554b;
+            background: #fef8f0;
+            padding: 1rem 1.2rem;
+            border-radius: 1.5rem;
+            margin: 1rem 0;
+            text-align: left;
+        }
+
+        .result-quote {
+            font-style: italic;
+            border-left: 3px solid #cdbcab;
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: #8f7864;
+            font-size: 0.9rem;
+        }
+
+        .scores-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .score-badge {
+            background: #f4ede6;
+            border-radius: 40px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #6b5b4e;
+        }
+
+        .reset-btn {
+            background: #e5dbd0;
+            color: #4e3f34;
+            margin-top: 0.8rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #c2b3a4;
+            margin-top: 2.5rem;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.2rem 1rem 2rem;
+            }
+            .question-card {
+                padding: 1rem 1.2rem;
+            }
+            .option-label {
+                font-size: 0.85rem;
+            }
+            .result-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        .warning {
+            color: #c0875e;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="test-header">
+        <h1>🌾 WMTI · 文明人格测试</h1>
+        <p>你的公共/社交/网络文明气质原型</p>
+        <div class="sub">15道情景题 · 发现你的文明底色</div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="action-buttons">
+        <button class="primary" id="submitBtn">✨ 解析文明人格</button>
+        <button class="secondary" id="resetBtn">🔄 重新选择</button>
+    </div>
+
+    <div id="resultArea" style="display: none;"></div>
+    <footer>基于真实行为倾向 · 娱乐向自我探索</footer>
+</div>
+
+<script>
+    // ----- 题库数据 (严格按照完善版题目及标签映射) -----
+    const questionsData = [
+        { text: "地铁上，你旁边的大叔外放短视频（内容很吵），你会？", options: [
+            { text: "递上耳机：“叔，试试这个，音质好还不扰民”", tag: "SAINT" },
+            { text: "皱眉瞪他，等他自己发现关掉", tag: "ACTOR" },
+            { text: "默默戴降噪耳机，心里默念“与我无关”", tag: "MALO" },
+            { text: "拍他肩膀小声说：“哥，能调小点吗？我耳朵疼”", tag: "CONFUSED" }
+        ] },
+        { text: "餐厅吃饭，邻桌小孩哭闹不止，家长不管，你会？", options: [
+            { text: "起身换到角落位置，避免冲突", tag: "ATM" },
+            { text: "对家长笑：“孩子是不是饿了？需要帮忙吗？”", tag: "SAINT" },
+            { text: "翻个白眼，故意大声说“现在的小孩真没教养”", tag: "AVENGER" },
+            { text: "掏出手机放轻音乐，试图“以乐制闹”", tag: "ACTOR" }
+        ] },
+        { text: "超市排队结账，有人插队到你前面，你会？", options: [
+            { text: "轻声说：“不好意思，我在你前面排的哦”", tag: "CONFUSED" },
+            { text: "直接拉住他胳膊：“请去后面排”", tag: "AVENGER" },
+            { text: "叹气让开，心里记仇“下次我也插队”", tag: "MALO" },
+            { text: "假装没看见，低头玩手机", tag: "ATM" }
+        ] },
+        { text: "朋友聚会AA制，有人借口“忘带钱”让你垫付，事后一直不还，你会？", options: [
+            { text: "主动提醒：“上次聚会的钱方便转我吗？”", tag: "SAINT" },
+            { text: "下次聚会故意不带钱，看他怎么说", tag: "AVENGER" },
+            { text: "算了，就当请客了", tag: "ATM" },
+            { text: "背后跟其他朋友吐槽：“这人真没信用”", tag: "ACTOR" }
+        ] },
+        { text: "同事找你借500元应急，你知道他平时花钱大手大脚，你会？", options: [
+            { text: "借给他，但说清还款时间", tag: "SAINT" },
+            { text: "拒绝：“抱歉，我最近也紧张”", tag: "MALO" },
+            { text: "借100元：“只能帮这么多了”", tag: "CONFUSED" },
+            { text: "借给他，然后截图聊天记录发朋友圈暗示", tag: "AVENGER" }
+        ] },
+        { text: "路上遇到不太熟的邻居，对方热情打招呼，你会？", options: [
+            { text: "停下脚步微笑回应：“早啊！”", tag: "SAINT" },
+            { text: "点头示意，快速走过", tag: "ATM" },
+            { text: "假装看手机，绕路走", tag: "MALO" },
+            { text: "热情回握：“哎呀好巧！吃了吗？”", tag: "ACTOR" }
+        ] },
+        { text: "家族群里长辈转发“吃绿豆治癌症”谣言，你会？", options: [
+            { text: "私聊长辈：“妈，这个是假的，别信”", tag: "SAINT" },
+            { text: "群里发科普链接：“大家理性看待哦”", tag: "CONFUSED" },
+            { text: "默默举报群消息，退群保平安", tag: "ATM" },
+            { text: "跟着转发：“宁可信其有！”", tag: "MALO" }
+        ] },
+        { text: "刷到网友吵架，一方明显胡搅蛮缠，你会？", options: [
+            { text: "劝架：“大家冷静，好好说”", tag: "SAINT" },
+            { text: "点赞支持有理的一方", tag: "ACTOR" },
+            { text: "评论：“你是懂抬杠的”", tag: "AVENGER" },
+            { text: "划走不看，觉得“浪费时间”", tag: "MALO" }
+        ] },
+        { text: "朋友圈有人晒加班照配文“努力到感动自己”，你会？", options: [
+            { text: "点赞+评论：“辛苦啦，注意休息”", tag: "SAINT" },
+            { text: "评论：“这公司还缺人吗？我替你加”", tag: "AVENGER" },
+            { text: "无视，觉得“又是内卷表演”", tag: "CONFUSED" },
+            { text: "转发给朋友：“你看这人又在演”", tag: "ACTOR" }
+        ] },
+        { text: "开车遇红灯，前车司机疯狂按喇叭催你，你会？", options: [
+            { text: "摇下车窗微笑：“大哥，绿灯马上到了”", tag: "SAINT" },
+            { text: "熄火下车理论：“你急什么？”", tag: "AVENGER" },
+            { text: "深呼吸，假装没听见", tag: "ATM" },
+            { text: "故意慢起步，让他更急", tag: "AVENGER" }
+        ] },
+        { text: "网购衣服尺码不对，商家拒绝退货只肯换款，你会？", options: [
+            { text: "接受换款：“算了，懒得折腾”", tag: "ATM" },
+            { text: "平台投诉：“必须退！”", tag: "AVENGER" },
+            { text: "跟客服撒娇：“宝子，我真的很喜欢这件，帮帮我嘛”", tag: "ACTOR" },
+            { text: "挂网上卖掉，再买新的", tag: "MALO" }
+        ] },
+        { text: "排队办业务，工作人员态度很差还出错，你会？", options: [
+            { text: "平静说：“麻烦您再核对一下，谢谢”", tag: "SAINT" },
+            { text: "当场发火：“你们就是这样服务的？”", tag: "AVENGER" },
+            { text: "投诉到上级部门", tag: "AVENGER" },
+            { text: "离开，改天再来", tag: "ATM" }
+        ] },
+        { text: "周末早上，你会特意摆盘吃早餐吗？", options: [
+            { text: "会，拍照发圈：“今日份小确幸”", tag: "ACTOR" },
+            { text: "随便啃面包，赶时间", tag: "MALO" },
+            { text: "周末早上当然睡觉，谁吃早餐", tag: "ATM" },
+            { text: "模仿网红做“brunch”，但总翻车", tag: "ACTOR" }
+        ] },
+        { text: "传统节日（如中秋/端午），你会？", options: [
+            { text: "全家一起包粽子/做月饼", tag: "SAINT" },
+            { text: "买现成的，图省事", tag: "MALO" },
+            { text: "发朋友圈“云过节”", tag: "ACTOR" },
+            { text: "觉得“都是营销出来的，没必要过”", tag: "CONFUSED" }
+        ] },
+        { text: "睡前会整理房间/写日记吗？", options: [
+            { text: "会，保持“生活秩序感”", tag: "SAINT" },
+            { text: "乱就乱吧，明天再说", tag: "MALO" },
+            { text: "只整理拍照，实际还是乱", tag: "ACTOR" },
+            { text: "想整理但总拖延", tag: "CONFUSED" }
+        ] }
+    ];
+
+    // 人格定义库 (展示用)
+    const personalityDB = {
+        SAINT: {
+            name: "圣·生活家",
+            emoji: "🌼✨",
+            desc: "恭喜解锁「人类高质量文明样本」！你像行走的道德教科书，连吵架都能保持微笑。你真诚、主动、利他，是朋友圈里的“定海神针”。",
+            advice: "注意：过度善良可能被当成软柿子，偶尔学学「吗喽」的洒脱，别让自己太累。",
+            quote: "温柔而有边界，才是文明的最高修养。"
+        },
+        MALO: {
+            name: "吗喽本喽",
+            emoji: "🐒🍃",
+            desc: "你的文明哲学：不犯法、不害人、其他随缘。像森林里的吗喽，该躲就躲，该刚就刚。优势是活得轻松，劣势是容易被说“没素质”——但谁规定“文明”必须委屈自己？",
+            advice: "金句：“关我啥事”和“关你啥事”能解决90%的烦恼。",
+            quote: "自洽即文明，野生即自由。"
+        },
+        ACTOR: {
+            name: "卷王表演家",
+            emoji: "🎭📸",
+            desc: "表面笑嘻嘻，心里可能在吐槽？你在公共场合是“文明标兵”，私下可能是“暴躁老哥”。这种“双面人设”让你左右逢源，但别演太久，容易内耗。",
+            advice: "建议：偶尔允许自己真实一点，不完美也很可爱。",
+            quote: "文明有时是铠甲，但别忘了脱下来喘口气。"
+        },
+        CONFUSED: {
+            name: "困惑型装死大师",
+            emoji: "😶‍🌫️🌀",
+            desc: "你总在纠结“这样够文明吗”：让座怕被讹，拒绝怕得罪人。其实文明没有标准答案，跟着感觉走，比“正确”更重要。",
+            advice: "解药：下次犹豫时，默念“先行动，再修正”。",
+            quote: "想太多是内耗，做一点是解药。"
+        },
+        AVENGER: {
+            name: "暴躁复仇者",
+            emoji: "⚡🔥",
+            desc: "用最礼貌的话，干最狠的事！你擅长“优雅报复”：投诉、暗讽、精准反击。但小心：复仇的快感会让人上瘾，偶尔学学「圣人」的宽容，世界会更可爱。",
+            advice: "提醒：别让愤怒消耗你的能量，有些人不值得你出手。",
+            quote: "精准反击是能力，选择宽容是格局。"
+        },
+        ATM: {
+            name: "隐形ATM",
+            emoji: "🏧🍂",
+            desc: "你的生存法则：存在感越低越好。不惹事、不站队、不当出头鸟。这种“佛系文明”能让你避开90%的矛盾，但也可能错过一些温暖的连接。",
+            advice: "尝试：偶尔说一次“不”，你会发现天不会塌。",
+            quote: "安静不是软弱，只是另一种温柔。"
+        },
+        EGG: {   // 彩蛋人格
+            name: "清醒装死大师",
+            emoji: "🧠🎭",
+            desc: "你是人群中最矛盾的哲学家。表面“关我屁事”，内心“我该不该管”；一边装死，一边复盘。你既不是真的冷漠，也不是真的困惑——你只是选择性地清醒，策略性地装死。",
+            advice: "这种人格在互联网时代是生存王者：不惹事，不怕事，事了拂衣去。",
+            quote: "看破不说破，是文明最后的体面。"
+        }
+    };
+
+    // 全局存储当前选择 (索引 -> tag)
+    let selectedTags = new Array(questionsData.length).fill(null);
+
+    // 渲染题目列表
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        questionsData.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            const qNum = idx + 1;
+            card.innerHTML = `
+                <div class="question-text">
+                    <span class="q-num">${qNum}</span>
+                    <span>${q.text}</span>
+                </div>
+                <div class="options" data-qidx="${idx}">
+                    ${q.options.map((opt, optIdx) => {
+                        const isChecked = (selectedTags[idx] === opt.tag);
+                        return `
+                            <label class="option" data-optidx="${optIdx}">
+                                <input type="radio" name="q${idx}" value="${opt.tag}" ${isChecked ? 'checked' : ''}>
+                                <span class="option-label">${opt.text}</span>
+                            </label>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // 绑定事件 (动态)
+        document.querySelectorAll('.question-card').forEach((card, idx) => {
+            const radios = card.querySelectorAll(`input[type="radio"]`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (radio.checked) {
+                        selectedTags[idx] = radio.value;
+                    }
+                });
+            });
+        });
+    }
+
+    // 统计得分
+    function computeScores() {
+        const scoreMap = {
+            SAINT: 0, MALO: 0, ACTOR: 0, CONFUSED: 0, AVENGER: 0, ATM: 0
+        };
+        for (let i = 0; i < selectedTags.length; i++) {
+            const tag = selectedTags[i];
+            if (tag && scoreMap.hasOwnProperty(tag)) {
+                scoreMap[tag]++;
+            }
+        }
+        return scoreMap;
+    }
+
+    // 判定主标签 (或彩蛋)
+    function determinePersonality(scoreMap) {
+        const saint = scoreMap.SAINT, malo = scoreMap.MALO, actor = scoreMap.ACTOR;
+        const confused = scoreMap.CONFUSED, avenger = scoreMap.AVENGER, atm = scoreMap.ATM;
+        const scores = { SAINT: saint, MALO: malo, ACTOR: actor, CONFUSED: confused, AVENGER: avenger, ATM: atm };
+        
+        // 彩蛋条件: MALO 和 CONFUSED 得分相同，且二者均为最高分 ( >= 所有其他标签 )
+        const maxScore = Math.max(saint, malo, actor, confused, avenger, atm);
+        const isMaloConfusedEqual = (malo === confused);
+        const bothAreMax = (malo === maxScore && confused === maxScore);
+        
+        if (isMaloConfusedEqual && bothAreMax) {
+            return { type: 'EGG', scores };
+        }
+        
+        // 正常情况：找到最高分标签 (若有多个最高分，按优先级展示列表，但为了体验，显示“复合倾向”，我们展示主标签列表并提供说明)
+        const highestScore = maxScore;
+        const topTags = [];
+        for (let [tag, val] of Object.entries(scores)) {
+            if (val === highestScore && highestScore > 0) topTags.push(tag);
+        }
+        if (topTags.length === 1) {
+            return { type: topTags[0], scores, isMulti: false, topList: topTags };
+        } else {
+            // 多个并列最高分 -> 返回复合类型，前端展示所有并列人格
+            return { type: 'MULTI', scores, isMulti: true, topList: topTags };
+        }
+    }
+
+    // 显示结果UI
+    function displayResult() {
+        // 检查是否全部完成
+        const allSelected = selectedTags.every(tag => tag !== null);
+        if (!allSelected) {
+            const warningDiv = document.getElementById('warningMsg');
+            if (!warningDiv) {
+                const warn = document.createElement('div');
+                warn.id = 'warningMsg';
+                warn.className = 'warning';
+                warn.innerText = '🌱 请先完成全部15道题目，再查看结果～';
+                document.querySelector('.action-buttons').after(warn);
+                setTimeout(() => {
+                    const w = document.getElementById('warningMsg');
+                    if(w) w.remove();
+                }, 2500);
+            }
+            return;
+        }
+        const existingWarn = document.getElementById('warningMsg');
+        if(existingWarn) existingWarn.remove();
+
+        const scoreMap = computeScores();
+        const personality = determinePersonality(scoreMap);
+        const resultArea = document.getElementById('resultArea');
+        
+        let resultHtml = `<div class="result-card">`;
+        
+        // 彩蛋 / 复合 / 单一
+        if (personality.type === 'EGG') {
+            const egg = personalityDB.EGG;
+            resultHtml += `
+                <div class="result-emoji">${egg.emoji}</div>
+                <div class="result-title">${egg.name}</div>
+                <div class="result-desc">
+                    <p>${egg.desc}</p>
+                    <p style="margin-top:0.6rem;">✨ ${egg.advice}</p>
+                </div>
+                <div class="result-quote">“${egg.quote}”</div>
+                <div class="scores-grid">
+                    ${Object.entries(scoreMap).map(([k,v]) => `<span class="score-badge">${getShortName(k)}: ${v}</span>`).join('')}
+                </div>
+                <div style="font-size:0.75rem; color:#b7a38e;">🎉 彩蛋人格解锁 · 清醒装死，游刃有余</div>
+            `;
+        } 
+        else if (personality.isMulti) {
+            // 多个人格并列最高分
+            const topNames = personality.topList.map(t => getFullName(t)).join('、');
+            resultHtml += `
+                <div class="result-emoji">🌀✨</div>
+                <div class="result-title">文明复合体</div>
+                <div class="result-desc">
+                    <p>你的测试结果中，<strong>${topNames}</strong> 同时位列第一。你可能是多面手，在不同情境里切换文明策略。</p>
+                    <p style="margin-top:0.5rem;">不妨看看下面几种特质的融合：</p>
+                    <ul style="margin-left:1.2rem; margin-top:0.5rem;">
+                        ${personality.topList.map(t => `<li><strong>${getFullName(t)}</strong>：${getBriefDesc(t)}</li>`).join('')}
+                    </ul>
+                    <p style="margin-top:0.8rem;">💡 如果一定要选最贴近当下的自己，就凭直觉选择一个吧～</p>
+                </div>
+                <div class="scores-grid">
+                    ${Object.entries(scoreMap).map(([k,v]) => `<span class="score-badge">${getShortName(k)}: ${v}</span>`).join('')}
+                </div>
+                <div class="result-quote">文明没有唯一答案，你的丰富即是天赋。</div>
+            `;
+        }
+        else {
+            const mainTag = personality.type;
+            const data = personalityDB[mainTag];
+            if(data){
+                resultHtml += `
+                    <div class="result-emoji">${data.emoji}</div>
+                    <div class="result-title">${data.name}</div>
+                    <div class="result-desc">
+                        <p>${data.desc}</p>
+                        <p style="margin-top:0.6rem;">✨ ${data.advice}</p>
+                    </div>
+                    <div class="result-quote">“${data.quote}”</div>
+                    <div class="scores-grid">
+                        ${Object.entries(scoreMap).map(([k,v]) => `<span class="score-badge">${getShortName(k)}: ${v}</span>`).join('')}
+                    </div>
+                `;
+            } else {
+                resultHtml += `<div>结果生成出错，请重试</div>`;
+            }
+        }
+        resultHtml += `<button class="reset-btn" id="inlineResetBtn" style="margin-top:1.2rem;">🔄 重新测试</button></div>`;
+        resultArea.innerHTML = resultHtml;
+        resultArea.style.display = 'block';
+        
+        // 绑定内联重置按钮
+        const inlineReset = document.getElementById('inlineResetBtn');
+        if(inlineReset) {
+            inlineReset.addEventListener('click', () => {
+                resetAllSelections();
+                resultArea.style.display = 'none';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+        
+        // 滚动到结果区域
+        resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 辅助函数
+    function getShortName(tag) {
+        const map = {
+            SAINT: '圣·生活家', MALO: '吗喽', ACTOR: '卷王', CONFUSED: '困惑型', AVENGER: '复仇者', ATM: '隐形ATM'
+        };
+        return map[tag] || tag;
+    }
+    function getFullName(tag) {
+        const map = {
+            SAINT: '圣·生活家', MALO: '吗喽本喽', ACTOR: '卷王表演家', CONFUSED: '困惑型装死大师', AVENGER: '暴躁复仇者', ATM: '隐形ATM'
+        };
+        return map[tag] || tag;
+    }
+    function getBriefDesc(tag) {
+        const brief = {
+            SAINT: '温暖利他，教科书式文明', MALO: '野生随缘，自在为先', ACTOR: '社交面具，内外反差', CONFUSED: '犹豫纠结，常陷沉思', AVENGER: '以直报怨，反击犀利', ATM: '佛系隐身，避事求全'
+        };
+        return brief[tag] || '';
+    }
+    
+    function resetAllSelections() {
+        selectedTags.fill(null);
+        renderQuestions();      // 重新渲染所有选项清空选中状态
+        const resultArea = document.getElementById('resultArea');
+        if(resultArea) resultArea.style.display = 'none';
+        const warn = document.getElementById('warningMsg');
+        if(warn) warn.remove();
+        // 滚动到顶部
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // 提交逻辑
+    function onSubmit() {
+        displayResult();
+    }
+    
+    // 页面初始化
+    function init() {
+        renderQuestions();
+        document.getElementById('submitBtn').addEventListener('click', onSubmit);
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            resetAllSelections();
+        });
+    }
+    
+    init();
+</script>
+</body>
+</html>
